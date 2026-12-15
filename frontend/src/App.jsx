@@ -1,9 +1,8 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { Map as MapLibreMap, NavigationControl } from "maplibre-gl";
-import "maplibre-gl/dist/maplibre-gl.css";
 
 import Simulation from "./components/Simulation";
+import NetworkMap from "./components/NetworkMap";
 import Criticality from "./components/Criticality";
 import AlternateRoutes from "./pages/AlternateRoutes";
 
@@ -19,102 +18,208 @@ function App() {
 
   return (
     <div className="min-h-screen bg-[#05070a] text-white flex">
-      {/* Sidebar */}
+
+      {/* =====================================================
+          SIDEBAR
+      ===================================================== */}
+
       <aside className="w-64 shrink-0 border-r border-white/10 p-6">
+
+        {/* LOGO */}
+
         <h1 className="text-2xl font-bold tracking-wide">
-          PATH<span className="text-cyan-400">PRADARSHAN</span>
+          PATH
+          <span className="text-cyan-400">
+            PRADARSHAN
+          </span>
         </h1>
+
         <p className="text-xs text-gray-500 mt-2">
           Road Resilience Intelligence
         </p>
+
+
+        {/* NAVIGATION */}
+
         <nav className="mt-10 space-y-3">
+
           <NavItem
             icon={<Map size={18} />}
             text="Overview"
             active={activePage === "overview"}
             onClick={() => setActivePage("overview")}
           />
+
           <NavItem
             icon={<Network size={18} />}
             text="Criticality"
             active={activePage === "criticality"}
             onClick={() => setActivePage("criticality")}
           />
+
           <NavItem
             icon={<AlertTriangle size={18} />}
             text="Simulation"
             active={activePage === "simulation"}
             onClick={() => setActivePage("simulation")}
           />
+
           <NavItem
             icon={<Route size={18} />}
             text="Alternate Routes"
             active={activePage === "routes"}
             onClick={() => setActivePage("routes")}
           />
+
         </nav>
+
       </aside>
 
+
+      {/* =====================================================
+          MAIN CONTENT
+      ===================================================== */}
+
       <main className="flex-1 min-w-0 p-8">
+
+        {/* HEADER */}
+
         <div className="flex justify-between items-center mb-8">
+
           <div>
+
             <p className="text-cyan-400 text-sm font-medium">
               DECISION SUPPORT SYSTEM
             </p>
+
             <h2 className="text-3xl font-bold mt-1">
-              {activePage === "overview" && "Network Overview"}
-              {activePage === "criticality" && "Criticality Analysis"}
-              {activePage === "simulation" && "Failure Simulation"}
-              {activePage === "routes" && "Alternate Routes"}
+              {activePage === "overview" &&
+                "Network Overview"}
+
+              {activePage === "criticality" &&
+                "Criticality Analysis"}
+
+              {activePage === "simulation" &&
+                "Failure Simulation"}
+
+              {activePage === "routes" &&
+                "Alternate Routes"}
             </h2>
+
           </div>
+
+
+          {/* SYSTEM STATUS */}
+
           <div className="flex items-center gap-2 text-green-400 text-sm">
-            <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
+
+            <span
+              className="
+                w-2
+                h-2
+                bg-green-400
+                rounded-full
+                animate-pulse
+              "
+            />
+
             SYSTEM ONLINE
+
           </div>
+
         </div>
 
-        {activePage === "overview" && <Overview />}
-        {activePage === "criticality" && <Criticality />}
-        {activePage === "simulation" && <Simulation />}
-        {activePage === "routes" && <AlternateRoutes />}
+
+        {/* =================================================
+            PAGE CONTENT
+        ================================================= */}
+
+        {activePage === "overview" && (
+          <Overview />
+        )}
+
+        {activePage === "criticality" && (
+          <Criticality />
+        )}
+
+        {activePage === "simulation" && (
+          <Simulation />
+        )}
+
+        {activePage === "routes" && (
+          <AlternateRoutes />
+        )}
+
       </main>
+
     </div>
   );
 }
 
+
+/* ============================================================
+   OVERVIEW PAGE
+============================================================ */
+
 function Overview() {
-  // Integrate Satellite Map
-  useEffect(() => {
-    const map = new MapLibreMap({
-      container: "satellite-map",
-      style: "https://demotiles.maplibre.org/style.json", // Replace with high-res Satellite style
-      center: [77.5946, 12.9716], // Bengaluru
-      zoom: 12,
-    });
-
-    map.addControl(new NavigationControl());
-
-    return () => map.remove();
-  }, []);
-
   return (
     <div>
+
+      {/* ================= STATS ================= */}
+
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
-        <StatCard title="Road Edges" value="174,978" />
-        <StatCard title="Critical Roads" value="1,000" />
-        <StatCard title="Critical Corridors" value="38" />
-        <StatCard title="Resilience Score" value="94.49" />
+
+        <StatCard
+          title="Road Edges"
+          value="174,978"
+        />
+
+        <StatCard
+          title="Critical Roads"
+          value="1,000"
+        />
+
+        <StatCard
+          title="Critical Corridors"
+          value="38"
+        />
+
+        <StatCard
+          title="Resilience Score"
+          value="94.49"
+        />
+
       </div>
 
+
+      {/* ================= MAP ================= */}
+
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
-        className="mt-6 rounded-2xl border border-white/10 overflow-hidden bg-white/[0.02] h-[500px]"
+        initial={{
+          opacity: 0,
+          y: 20,
+        }}
+        animate={{
+          opacity: 1,
+          y: 0,
+        }}
+        transition={{
+          duration: 0.4,
+        }}
+        className="
+          mt-6
+          rounded-2xl
+          border
+          border-white/10
+          overflow-hidden
+          bg-white/[0.02]
+        "
       >
-        <div id="satellite-map" className="w-full h-full" />
+
+        <NetworkMap />
+
       </motion.div>
+
     </div>
   );
 }
